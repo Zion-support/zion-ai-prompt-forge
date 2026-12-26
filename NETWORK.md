@@ -1,11 +1,14 @@
-# 🔗 Zion App Network
+# Zion App Network
 
-This app is part of the **Zion App Network** — 550+ interlinked AI & IT tools by [Zion Tech Group](https://ziontechgroup.com).
+Prompt Forge is a local template-building resource in the [Zion Tech Group](https://ziontechgroup.com) network. The current public app is [Prompt Forge](https://ziontechgroup.com/zion-ai-prompt-forge/), English until the proposed update is deployed and verified.
 
-- 🏠 Homepage: https://ziontechgroup.com
-- 📂 Full catalog: https://ziontechgroup.com/apps/
-- 📢 Network overview: https://ziontechgroup.com/app-network/
-- 💻 GitHub: https://github.com/Zion-support
-- ✉️ commercial@ziontechgroup.com
+## Planning paths by language
+- English: [Free Discovery](https://ziontechgroup.com/en/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/en/ai-governance-checklist/)
+- Português: [Free Discovery](https://ziontechgroup.com/pt/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/pt/ai-governance-checklist/)
+- Español: [Free Discovery](https://ziontechgroup.com/es/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/es/ai-governance-checklist/)
+- Français: [Free Discovery](https://ziontechgroup.com/fr/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/fr/ai-governance-checklist/)
+- Deutsch: [Free Discovery](https://ziontechgroup.com/de/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/de/ai-governance-checklist/)
 
-**Related apps:** [prompt-forge](https://github.com/Zion-support/prompt-forge) · [ai-prompt-engineer](https://github.com/Zion-support/ai-prompt-engineer) · [zion-ai-prompt-vault-pro](https://github.com/Zion-support/zion-ai-prompt-vault-pro)
+[App directory (English)](https://ziontechgroup.com/apps/) · [Prompt Engineer (English)](https://ziontechgroup.com/ai-prompt-engineer/) · [GitHub repository](https://github.com/Zion-support/zion-ai-prompt-forge)
+
+No automated audit, model execution, system access, shared library or guaranteed delivery is implied.
