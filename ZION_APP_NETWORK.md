@@ -1,17 +1,18 @@
-# 🌐 Zion AI App Network — Interlinks
+# Zion AI App Network — Prompt Forge
 
-**AI Prompt Forge** is part of the **Zion AI App Network** (870+ free, open, interlinked AI apps).
+[Zion Tech Group](https://ziontechgroup.com) · [App directory (English)](https://ziontechgroup.com/apps/) · [Prompt Engineer (English)](https://ziontechgroup.com/ai-prompt-engineer/) · [Prompt Forge repository](https://github.com/Zion-support/zion-ai-prompt-forge)
 
-## 🔗 Core links
-- 🏠 Homepage: https://ziontechgroup.com
-- 🧭 App Network hub: https://ziontechgroup.com/zion-app-network/ · https://github.com/Zion-support/zion-app-network
-- 🗺️ Network constellation: https://github.com/Zion-support/zion-network
-- ✨ **Free AI Discovery (always online, always free):** https://ziontechgroup.com/discovery/ — tailored app shortlist, ROI snapshot and pilot roadmap emailed instantly to you and to commercial@ziontechgroup.com
-- 📩 Commercial: commercial@ziontechgroup.com
+## Free Discovery and governance planning
+- English: [Free Discovery](https://ziontechgroup.com/en/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/en/ai-governance-checklist/)
+- Português: [Free Discovery](https://ziontechgroup.com/pt/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/pt/ai-governance-checklist/)
+- Español: [Free Discovery](https://ziontechgroup.com/es/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/es/ai-governance-checklist/)
+- Français: [Free Discovery](https://ziontechgroup.com/fr/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/fr/ai-governance-checklist/)
+- Deutsch: [Free Discovery](https://ziontechgroup.com/de/discovery/#dq) · [Governance checklist](https://ziontechgroup.com/de/ai-governance-checklist/)
 
-## Related apps
+The questionnaire is free. Actual delivery of recommendations by email to the participant or Commercial requires independent verification; these links alone do not establish delivery. Prompt Forge runs locally and produces fictional or redacted planning templates for human review.
+
+## Related repository references (not verified live tools)
 - [Zion AI Ticket Triage](https://github.com/Zion-support/zion-ai-ticket-triage)
 - [Zion AI RFP Responder](https://github.com/Zion-support/zion-ai-rfp-responder)
-- [Prompt Library](https://ziontechgroup.com/prompt-library/)
 
 © 2026 Zion Tech Group
