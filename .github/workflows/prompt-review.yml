@@ -1,0 +1,13 @@
+name: Prompt Forge review
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  templates:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node --check app.js && node test-prompts.js
