@@ -11,6 +11,14 @@ CASES = {
     "de": ("de", "Kapazitätsbericht", "Bedarf, Kapazität", "Schritt-für-Schritt-Anleitung"),
 }
 
+ERROR_TEXT = {
+    "en": "Select a valid task and tone, then try again.",
+    "pt": "Selecione uma tarefa e um tom válidos e tente novamente.",
+    "es": "Selecciona una tarea y un tono válidos e inténtalo de nuevo.",
+    "fr": "Sélectionnez une tâche et un ton valides, puis réessayez.",
+    "de": "Wählen Sie eine gültige Aufgabe und einen gültigen Stil und versuchen Sie es erneut.",
+}
+
 with sync_playwright() as pw:
     browser = pw.chromium.launch()
     for width in (200, 390, 1366):
@@ -42,6 +50,25 @@ with sync_playwright() as pw:
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (width, l, "overflow")
             page.keyboard.press("Tab")
             assert page.evaluate("document.activeElement.id") == "discovery", (width, l, "link focus")
+            page.locator("#task").select_option("1")
+            assert page.locator("#out").inner_text() == ""
+            page.locator("#generate").focus()
+            page.keyboard.press("Enter")
+            assert page.locator("#out").inner_text()
+            page.locator("#tone").select_option("0")
+            assert page.locator("#out").inner_text() == ""
+            # Empty or invalid selection must not silently become option zero.
+            page.locator("#task").evaluate("(el) => { el.selectedIndex = -1; el.dispatchEvent(new Event('change')); }")
+            page.locator("#generate").focus()
+            page.keyboard.press("Enter")
+            error = page.locator("#out").inner_text()
+            assert error == ERROR_TEXT[l], (width, l, error)
+            page.locator("#task").select_option("3")
+            assert page.locator("#out").inner_text() == ""
+            page.locator("#generate").focus()
+            page.keyboard.press("Enter")
+            assert task in page.locator("#out").inner_text()
+            assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (width, l, "recovery overflow")
         assert not errors, errors
         assert not remote, remote
         page.close()

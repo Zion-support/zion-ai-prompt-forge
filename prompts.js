@@ -196,5 +196,5 @@ const LANG={
     ]
   ]
 };
-function template(locale,task,tone){if(!Object.hasOwn(LANG,locale)||!Number.isInteger(task)||task<0||task>3||!Number.isInteger(tone)||tone<0||tone>2)throw new RangeError("Invalid selection");const x=LANG[locale];return [x[10],x[11]+": "+x[15][task],x[12],x[13],x[14]+": "+x[17][task],x[18][tone]].join("\n\n");}
+function template(locale,task,tone){if(!Object.prototype.hasOwnProperty.call(LANG,locale)||!Number.isInteger(task)||task<0||task>3||!Number.isInteger(tone)||tone<0||tone>2)throw new RangeError("Invalid selection");const x=LANG[locale];return [x[10],x[11]+": "+x[15][task],x[12],x[13],x[14]+": "+x[17][task],x[18][tone]].join("\n\n");}
 if(typeof module!=="undefined"&&module.exports) module.exports={LANG,template};
