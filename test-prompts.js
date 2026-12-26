@@ -1,0 +1,3 @@
+"use strict";
+const assert=require("node:assert/strict");const {LANG,template}=require("./prompts.js");
+let count=0;for(const [lang,x] of Object.entries(LANG)){assert.equal(x.length,19);assert.equal(x[15].length,4);assert.equal(x[16].length,3);assert.equal(x[17].length,4);assert.equal(x[18].length,3);for(let t=0;t<4;t++)for(let o=0;o<3;o++){const s=template(lang,t,o);assert(s.includes(x[15][t]));assert(s.includes(x[17][t]));assert(s.includes(x[18][o]));assert(s.includes(x[12]));assert(s.includes(x[13]));count++;}}assert.equal(count,60);assert.throws(()=>template("xx",0,0));assert.throws(()=>template("en",-1,0));assert.throws(()=>template("en",0,3));console.log(count+" localized combinations passed; invalid selections rejected");
