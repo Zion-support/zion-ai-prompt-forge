@@ -11,6 +11,17 @@ CASES = {
     "de": ("de", "Kapazitätsbericht", "Bedarf, Kapazität", "Schritt-für-Schritt-Anleitung"),
 }
 
+CAPACITY_LABELS = {
+    "en": "Capacity planning example (fictional; no template transfer)",
+    "pt": "Exemplo de planejamento de capacidade (fictício; sem transferência do modelo)",
+    "es": "Ejemplo de planificación de capacidad (ficticio; sin transferencia de la plantilla)",
+    "fr": "Exemple de planification de capacité (fictif ; aucun transfert du modèle)",
+    "de": "Beispiel zur Kapazitätsplanung (fiktiv; keine Vorlagenübertragung)"
+}
+CAPACITY_ROOT = "https://ziontechgroup.com/ai-capacity-planner/"
+def capacity_url(locale):
+    return CAPACITY_ROOT + ("" if locale == "en" else locale + "/") + "#task-example"
+
 ERROR_TEXT = {
     "en": "Select a valid task and tone, then try again.",
     "pt": "Selecione uma tarefa e um tom válidos e tente novamente.",
@@ -47,6 +58,11 @@ with sync_playwright() as pw:
             assert task in output and fragment in output, (width, l, output)
             assert page.locator("#discovery").get_attribute("href") == f"https://ziontechgroup.com/{l}/discovery/#dq"
             assert page.locator("#governance").get_attribute("href") == f"https://ziontechgroup.com/{l}/ai-governance-checklist/"
+            cap = page.locator("#capacity-example")
+            assert cap.get_attribute("href") == capacity_url(l)
+            assert cap.get_attribute("lang") == lang
+            assert cap.get_attribute("hreflang") == lang
+            assert cap.inner_text() == CAPACITY_LABELS[l]
             assert page.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), (width, l, "overflow")
             page.keyboard.press("Tab")
             assert page.evaluate("document.activeElement.id") == "discovery", (width, l, "link focus")
@@ -72,5 +88,38 @@ with sync_playwright() as pw:
         assert not errors, errors
         assert not remote, remote
         page.close()
+    # Separate fixture-only navigation: preserve the original strict no-network tests above.
+    for width in (200, 390, 1366):
+        for locale, (lang, *_) in CASES.items():
+            page = browser.new_page(viewport={"width": width, "height": 900})
+            seen = []
+            expected = capacity_url(locale)
+            def route_capacity(route):
+                req = route.request
+                seen.append((req.method, req.url))
+                if req.method == "GET" and req.url == expected.split("#")[0]:
+                    return route.fulfill(content_type="text/html", body=f'<html lang="{lang}"><main id="task-example">Fictional planning example</main></html>')
+                return route.abort()
+            page.route("https://**/*", route_capacity)
+            page.route("http://**/*", route_capacity)
+            page.goto((ROOT / "index.html").as_uri())
+            page.locator("#lang").select_option(locale)
+            assert page.locator("#out").inner_text() == ""
+            assert page.locator("#task").input_value() == "0"
+            assert page.locator("#tone").input_value() == "0"
+            page.get_by_role("link", name="GitHub").focus()
+            page.keyboard.press("Tab")
+            assert page.evaluate("document.activeElement.id") == "capacity-example"
+            page.keyboard.press("Enter")
+            page.wait_for_url(expected)
+            assert page.locator("html").get_attribute("lang") == lang
+            assert page.locator("#task-example").is_visible()
+            assert seen == [("GET", expected.split("#")[0])], seen
+            page.go_back()
+            assert page.locator("#out").inner_text() == ""
+            assert page.locator("#task").input_value() == "0"
+            assert page.locator("#tone").input_value() == "0"
+            page.close()
     browser.close()
+print("15 native capacity-example keyboard fixture paths passed (GET only)")
 print("15 Chromium language/viewport paths passed (200, 390, 1366px)")
