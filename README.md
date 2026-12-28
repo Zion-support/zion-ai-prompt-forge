@@ -13,6 +13,10 @@ Local engineering prompt template builder. Choose one of four tasks and three to
 
 [App directory (English)](https://ziontechgroup.com/apps/) · [Prompt Engineer (English)](https://ziontechgroup.com/ai-prompt-engineer/)
 
+## Capacity report planning example
+Use a separate fictional demand projection as a reference for the capacity-report template. No generated template, task selection or other data is transferred; this is not a telemetry measurement or a procurement approval.
+- [English](https://ziontechgroup.com/ai-capacity-planner/#task-example) · [Português (Brasil)](https://ziontechgroup.com/ai-capacity-planner/pt/#task-example) · [Español](https://ziontechgroup.com/ai-capacity-planner/es/#task-example) · [Français](https://ziontechgroup.com/ai-capacity-planner/fr/#task-example) · [Deutsch](https://ziontechgroup.com/ai-capacity-planner/de/#task-example)
+
 ## Validation
 Run `node --check app.js && node test-prompts.js` to check 60 combinations and invalid selections. This test does not verify actual deployments or browser rendering. No shared prompt library, persistence, automated regression evaluation or governance certification is implemented.
 
